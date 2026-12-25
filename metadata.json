@@ -1,0 +1,6 @@
+{
+  "name": "sukami-17 — Systems Programmer & Linux Enthusiast",
+  "description": "Developer portfolio for sukami-17 showcasing Rust systems programming, cryptography utilities, Wayland compositors (Hyprland & Niri), and an interactive Blueprint / Dark theme toggle.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

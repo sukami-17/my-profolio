@@ -1,0 +1,545 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Colors from Stitch design config */
+  --color-surface: #11111b;
+  --color-surface-card: #181825;
+  --color-surface-elevated: #1e1e2e;
+  --color-on-surface: #cdd6f4;
+  --color-on-surface-muted: #acaab8;
+  --color-primary: #89b4fa;
+  --color-on-primary: #001b3c;
+  --color-primary-container: #003062;
+  --color-on-primary-container: #d5e3ff;
+  --color-secondary: #a6e3a1;
+  --color-on-secondary: #002205;
+  --color-secondary-container: #00390c;
+  --color-on-secondary-container: #c8ffc1;
+  --color-outline: #313244;
+  --color-outline-subtle: #464651;
+  --color-error: #ffb4ab;
+  --color-on-error: #690005;
+
+  /* Spacing from Stitch design config */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 64px;
+  --spacing-section-lg: 96px;
+  --spacing-page-margin: 24px;
+
+  /* Typography */
+  --font-display: "Inter", sans-serif;
+  --font-headline: "Inter", sans-serif;
+  --font-title: "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-label: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Transition timing */
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --duration-state-change: 150ms;
+  --duration-surface-enter: 240ms;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+    background-color: #ffffff;
+    color: #11111b;
+  }
+
+  html.dark body {
+    background-color: #11111b;
+    color: #cdd6f4;
+  }
+}
+
+/* Type scale helper classes matching Stitch tokens */
+.text-display-lg {
+  font-size: 52px;
+  line-height: 58px;
+  letter-spacing: -1.2px;
+  font-weight: 700;
+}
+.text-display-lg-mobile {
+  font-size: 32px;
+  line-height: 38px;
+  letter-spacing: -0.6px;
+  font-weight: 700;
+}
+.text-headline-lg {
+  font-size: 36px;
+  line-height: 44px;
+  letter-spacing: -0.7px;
+  font-weight: 600;
+}
+.text-headline-lg-mobile {
+  font-size: 26px;
+  line-height: 32px;
+  letter-spacing: -0.4px;
+  font-weight: 600;
+}
+.text-headline-md {
+  font-size: 24px;
+  line-height: 30px;
+  letter-spacing: -0.3px;
+  font-weight: 600;
+}
+.text-title-lg {
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: -0.2px;
+  font-weight: 600;
+}
+.text-title-md {
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.1px;
+  font-weight: 600;
+}
+.text-body-lg {
+  font-size: 18px;
+  line-height: 28px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+.text-body-md {
+  font-size: 15px;
+  line-height: 24px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+.text-body-sm {
+  font-size: 13px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+.text-label-lg {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  font-weight: 500;
+}
+.text-label-md {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 500;
+}
+.text-mono-md {
+  font-size: 14px;
+  line-height: 22px;
+  letter-spacing: 0px;
+  font-weight: 500;
+}
+.text-mono-sm {
+  font-size: 12px;
+  line-height: 18px;
+  letter-spacing: 0.1px;
+  font-weight: 500;
+}
+
+/* =====================================================================
+   BLUEPRINT (LIGHT) EDITION — faithful to Blueprint_Pencil_Grid.html
+   ===================================================================== */
+.paper-root {
+  background-color: #ffffff;
+  color: #11111b;
+}
+
+.blueprint-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(244, 247, 254, 0.06) 55%,
+    rgba(29, 78, 216, 0.04) 100%
+  );
+  backdrop-filter: blur(5px) saturate(155%);
+  -webkit-backdrop-filter: blur(5px) saturate(155%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 0 rgba(132, 204, 22, 0.28),
+    0 12px 28px -8px rgba(17, 17, 27, 0.1),
+    0 0 0 1px rgba(17, 17, 27, 0.14);
+}
+.blueprint-card > * {
+  position: relative;
+  z-index: 1;
+}
+.blueprint-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -8px;
+  height: 42%;
+  pointer-events: none;
+  z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 960 160' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23a3e635' stop-opacity='0'/%3E%3Cstop offset='45%25' stop-color='%23a3e635' stop-opacity='0.36'/%3E%3Cstop offset='100%25' stop-color='%2384cc16' stop-opacity='0.54'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 78 C110 18 210 18 320 78 C430 138 530 138 640 78 C750 18 850 18 960 78 L960 160 L0 160 Z' fill='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  -webkit-mask-image: radial-gradient(
+    ellipse 90% 95% at 50% 100%,
+    rgba(0, 0, 0, 1) 30%,
+    rgba(0, 0, 0, 0.45) 65%,
+    transparent 98%
+  );
+  mask-image: radial-gradient(
+    ellipse 90% 95% at 50% 100%,
+    rgba(0, 0, 0, 1) 30%,
+    rgba(0, 0, 0, 0.45) 65%,
+    transparent 98%
+  );
+  filter: blur(18px);
+  opacity: 0.95;
+}
+.blueprint-card:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(239, 246, 255, 0.14) 60%,
+    rgba(29, 78, 216, 0.08) 100%
+  );
+  box-shadow:
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 0 rgba(132, 204, 22, 0.38),
+    0 16px 34px -8px rgba(29, 78, 216, 0.14),
+    0 0 0 1px rgba(29, 78, 216, 0.42);
+}
+
+.glass-pill {
+  background: rgba(190, 242, 100, 0.45);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid rgba(17, 17, 27, 0.22);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.7);
+  color: #11111b;
+}
+.glass-pill-blue {
+  background: #bef264;
+  border: 1px solid #11111b;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.65);
+  color: #11111b;
+}
+.glass-divider {
+  border-color: rgba(17, 17, 27, 0.14);
+}
+.glass-code-strip {
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid rgba(17, 17, 27, 0.16);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.75);
+  color: #11111b;
+}
+.glass-code-strip:hover {
+  background: rgba(255, 255, 255, 0.45);
+  border-color: #1d4ed8;
+}
+
+.blueprint-nav {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(248, 250, 255, 0.24) 100%
+  );
+  backdrop-filter: blur(10px) saturate(160%);
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.95),
+    0 8px 24px -6px rgba(17, 17, 27, 0.1),
+    0 0 0 1px rgba(17, 17, 27, 0.14);
+}
+
+.blueprint-pill {
+  background: rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid rgba(17, 17, 27, 0.2);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
+  color: #11111b;
+}
+
+.blueprint-btn-primary {
+  background-color: #a3e635;
+  color: #11111b;
+  border: 1.5px solid #11111b;
+  box-shadow: 3px 3px 0px #11111b;
+}
+.blueprint-btn-primary:hover {
+  background-color: #bef264;
+}
+.blueprint-btn-primary:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0px #11111b;
+}
+
+.blueprint-btn-ghost {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.14) 100%
+  );
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  color: #11111b;
+  border: 1px solid rgba(17, 17, 27, 0.22);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.85),
+    0 4px 12px -4px rgba(17, 17, 27, 0.08);
+}
+.blueprint-btn-ghost:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(239, 246, 255, 0.52) 0%,
+    rgba(255, 255, 255, 0.22) 100%
+  );
+  border-color: #1d4ed8;
+  color: #1d4ed8;
+}
+
+.clash-pill {
+  background-color: #a3e635;
+  color: #11111b;
+  border: 1.5px solid #11111b;
+}
+
+.ink-primary {
+  color: #11111b;
+}
+.ink-muted {
+  color: #1e293b;
+}
+.ink-blue {
+  color: #1d4ed8;
+}
+.ink-green {
+  color: #15803d;
+}
+
+/* =====================================================================
+   DARK (MOCHA) EDITION — faithful to Developer_Portfolio.html
+   ===================================================================== */
+.bg-grid-lines {
+  background-color: #11111b;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.18) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.18) 1px, transparent 1px),
+    linear-gradient(to right, rgba(0, 0, 0, 0.92) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.92) 1px, transparent 1px);
+  background-size: 40px 40px, 40px 40px, 40px 40px, 40px 40px;
+  background-position: 0 0, 0 0, 1px 1px, 1px 1px;
+}
+
+.liquid-glass {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(255, 255, 255, 0.02) 55%,
+    rgba(137, 180, 250, 0.05) 100%
+  );
+  backdrop-filter: blur(10px) saturate(160%);
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.06),
+    0 12px 32px -8px rgba(0, 0, 0, 0.45);
+}
+
+.liquid-glass-card {
+  position: relative;
+  overflow: hidden;
+}
+.liquid-glass-card > * {
+  position: relative;
+  z-index: 1;
+}
+.liquid-glass-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -8px;
+  height: 40%;
+  pointer-events: none;
+  z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 960 160' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23a3e635' stop-opacity='0'/%3E%3Cstop offset='45%25' stop-color='%23a3e635' stop-opacity='0.26'/%3E%3Cstop offset='100%25' stop-color='%2384cc16' stop-opacity='0.40'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 78 C110 18 210 18 320 78 C430 138 530 138 640 78 C750 18 850 18 960 78 L960 160 L0 160 Z' fill='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  -webkit-mask-image: radial-gradient(
+    ellipse 88% 92% at 50% 100%,
+    rgba(0, 0, 0, 1) 28%,
+    rgba(0, 0, 0, 0.4) 64%,
+    transparent 98%
+  );
+  mask-image: radial-gradient(
+    ellipse 88% 92% at 50% 100%,
+    rgba(0, 0, 0, 1) 28%,
+    rgba(0, 0, 0, 0.4) 64%,
+    transparent 98%
+  );
+  filter: blur(18px);
+  opacity: 0.9;
+}
+
+.liquid-glass-interactive:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.04) 55%,
+    rgba(137, 180, 250, 0.1) 100%
+  );
+  border-color: rgba(137, 180, 250, 0.55);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.38),
+    inset 0 -1px 0 0 rgba(137, 180, 250, 0.16),
+    0 16px 36px -8px rgba(0, 0, 0, 0.55);
+}
+
+.liquid-glass-pill {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+}
+.liquid-glass-pill:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(137, 180, 250, 0.45);
+}
+
+/* =====================================================================
+   SHARED TERMINAL STARBURST
+   ===================================================================== */
+.terminal-starburst {
+  position: absolute;
+  inset: -160px -200px -100px -200px;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(
+      ellipse 60% 56% at 50% 48%,
+      rgba(101, 163, 13, 0.94) 0%,
+      rgba(132, 204, 22, 0.78) 32%,
+      rgba(77, 124, 15, 0.42) 56%,
+      transparent 78%
+    ),
+    repeating-conic-gradient(
+      from 8deg at 50% 48%,
+      rgba(132, 204, 22, 0.74) 0deg 12deg,
+      transparent 12deg 30deg
+    ),
+    repeating-conic-gradient(
+      from 23deg at 50% 48%,
+      rgba(101, 163, 13, 0.68) 0deg 10deg,
+      transparent 10deg 45deg
+    );
+  -webkit-mask-image: radial-gradient(
+    ellipse 72% 66% at 50% 48%,
+    rgba(0, 0, 0, 1) 28%,
+    rgba(0, 0, 0, 0.72) 52%,
+    transparent 80%
+  );
+  mask-image: radial-gradient(
+    ellipse 72% 66% at 50% 48%,
+    rgba(0, 0, 0, 1) 28%,
+    rgba(0, 0, 0, 0.72) 52%,
+    transparent 80%
+  );
+  filter: blur(36px);
+  opacity: 1;
+}
+
+.terminal-starburst-dark {
+  background:
+    radial-gradient(
+      ellipse 60% 56% at 50% 48%,
+      rgba(101, 163, 13, 0.96) 0%,
+      rgba(101, 163, 13, 0.78) 32%,
+      rgba(77, 124, 15, 0.42) 56%,
+      transparent 78%
+    ),
+    repeating-conic-gradient(
+      from 8deg at 50% 48%,
+      rgba(132, 204, 22, 0.72) 0deg 12deg,
+      transparent 12deg 30deg
+    ),
+    repeating-conic-gradient(
+      from 23deg at 50% 48%,
+      rgba(101, 163, 13, 0.68) 0deg 10deg,
+      transparent 10deg 45deg
+    );
+}
+
+/* Modal backdrop transition */
+@keyframes modal-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.animate-modal-enter {
+  animation: modal-enter 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Subtle holiday fairy light twinkle */
+@keyframes fairy-twinkle {
+  0%, 100% {
+    opacity: 0.95;
+  }
+  50% {
+    opacity: 0.48;
+  }
+}
+.holiday-bulb-a {
+  animation: fairy-twinkle 2.8s ease-in-out infinite;
+}
+.holiday-bulb-b {
+  animation: fairy-twinkle 3.4s ease-in-out 0.9s infinite;
+}
+.holiday-bulb-c {
+  animation: fairy-twinkle 3.1s ease-in-out 1.7s infinite;
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-modal-enter {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

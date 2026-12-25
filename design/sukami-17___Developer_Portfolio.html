@@ -1,0 +1,540 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>sukami-17 — Systems Programmer &amp; Linux Enthusiast</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="738dfe0dfca007e9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#11111b',
+        'surface-card': '#181825',
+        'surface-elevated': '#1e1e2e',
+        'on-surface': '#cdd6f4',
+        'on-surface-muted': '#acaab8',
+        'primary': '#89b4fa',
+        'on-primary': '#001b3c',
+        'primary-container': '#003062',
+        'on-primary-container': '#d5e3ff',
+        'secondary': '#a6e3a1',
+        'on-secondary': '#002205',
+        'secondary-container': '#00390c',
+        'on-secondary-container': '#c8ffc1',
+        'outline': '#313244',
+        'outline-subtle': '#464651',
+        'error': '#ffb4ab',
+        'on-error': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .bg-grid-lines {
+      background-color: #11111b;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.18) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.18) 1px, transparent 1px),
+        linear-gradient(to right, rgba(0, 0, 0, 0.92) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.92) 1px, transparent 1px);
+      background-size: 40px 40px, 40px 40px, 40px 40px, 40px 40px;
+      background-position: 0 0, 0 0, 1px 1px, 1px 1px;
+    }
+    .liquid-glass {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 55%, rgba(137, 180, 250, 0.05) 100%);
+      backdrop-filter: blur(10px) saturate(160%);
+      -webkit-backdrop-filter: blur(10px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.30),
+        inset 0 -1px 0 0 rgba(255, 255, 255, 0.06),
+        0 12px 32px -8px rgba(0, 0, 0, 0.45);
+    }
+    .liquid-glass:not(nav):not(a) {
+      position: relative;
+      overflow: hidden;
+    }
+    .liquid-glass:not(nav):not(a) > * {
+      position: relative;
+      z-index: 1;
+    }
+    .liquid-glass:not(nav):not(a)::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -8px;
+      height: 40%;
+      pointer-events: none;
+      z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 960 160' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23a3e635' stop-opacity='0'/%3E%3Cstop offset='45%25' stop-color='%23a3e635' stop-opacity='0.26'/%3E%3Cstop offset='100%25' stop-color='%2384cc16' stop-opacity='0.40'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 78 C110 18 210 18 320 78 C430 138 530 138 640 78 C750 18 850 18 960 78 L960 160 L0 160 Z' fill='url(%23g)'/%3E%3C/svg%3E");
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+      -webkit-mask-image: radial-gradient(ellipse 88% 92% at 50% 100%, rgba(0, 0, 0, 1) 28%, rgba(0, 0, 0, 0.4) 64%, transparent 98%);
+      mask-image: radial-gradient(ellipse 88% 92% at 50% 100%, rgba(0, 0, 0, 1) 28%, rgba(0, 0, 0, 0.4) 64%, transparent 98%);
+      filter: blur(18px);
+      opacity: 0.9;
+    }
+    .liquid-glass-interactive:hover {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 55%, rgba(137, 180, 250, 0.10) 100%);
+      border-color: rgba(137, 180, 250, 0.55);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.38),
+        inset 0 -1px 0 0 rgba(137, 180, 250, 0.16),
+        0 16px 36px -8px rgba(0, 0, 0, 0.55);
+    }
+    .liquid-glass-pill {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+    }
+    .clash-pill {
+      background-color: #ff007f;
+      color: #11111b;
+      border-color: #ff007f;
+    }
+    .clash-text {
+      color: #ff007f;
+    }
+    .clash-border {
+      border-color: #ff007f;
+    }
+    .terminal-starburst {
+      position: absolute;
+      inset: -180px -240px -120px -240px;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 56% at 50% 48%, rgba(101, 163, 13, 0.96) 0%, rgba(101, 163, 13, 0.78) 32%, rgba(77, 124, 15, 0.42) 56%, transparent 78%),
+        repeating-conic-gradient(from 8deg at 50% 48%, rgba(132, 204, 22, 0.72) 0deg 12deg, transparent 12deg 30deg),
+        repeating-conic-gradient(from 23deg at 50% 48%, rgba(101, 163, 13, 0.68) 0deg 10deg, transparent 10deg 45deg);
+      -webkit-mask-image: radial-gradient(ellipse 72% 66% at 50% 48%, rgba(0, 0, 0, 1) 28%, rgba(0, 0, 0, 0.72) 52%, transparent 80%);
+      mask-image: radial-gradient(ellipse 72% 66% at 50% 48%, rgba(0, 0, 0, 1) 28%, rgba(0, 0, 0, 0.72) 52%, transparent 80%);
+      filter: blur(36px);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-screen bg-grid-lines flex flex-col overflow-x-clip">
+
+    <!-- 1. Floating Pill Navbar -->
+    <div class="sticky top-0 z-50 pt-gutter-lg px-gutter-md md:px-page-margin">
+      <header class="max-w-4xl mx-auto">
+        <nav aria-label="Primary Navigation" class="flex flex-wrap items-center justify-between gap-gutter-md rounded-full liquid-glass px-gutter-lg py-gutter-sm">
+          <a href="#about" class="inline-flex items-center gap-gutter-sm font-mono text-mono-md text-on-surface hover:text-primary transition-colors duration-state-change ease-state-change">
+            <span class="text-secondary" aria-hidden="true">~/</span>
+            <span data-design-text-token="mono-md">sukami-17</span>
+          </a>
+
+          <div class="flex flex-wrap items-center gap-gutter-md md:gap-gutter-lg">
+            <a href="#about" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">About</span>
+            </a>
+            <a href="#projects" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Projects</span>
+            </a>
+            <a href="#dotfiles" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Dotfiles</span>
+            </a>
+            <a href="#contact" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Contact</span>
+            </a>
+          </div>
+
+          <!-- Status Pill -->
+          <div data-component-id="chip-status" data-component-type="chip" data-component-variant="assist" class="hidden sm:inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full liquid-glass-pill text-secondary font-mono text-mono-sm">
+            <span class="w-2 h-2 rounded-full bg-secondary ring-4 ring-secondary/20" aria-hidden="true"></span>
+            <span data-design-text-token="mono-sm">Available for projects</span>
+          </div>
+        </nav>
+      </header>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-6xl mx-auto px-gutter-md md:px-page-margin pt-section pb-section-lg flex flex-col gap-section-lg">
+
+      <!-- 2. Hero Section -->
+      <section id="about" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center pt-gutter-md">
+        <!-- Hero Copy -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+          <div class="inline-flex items-center gap-gutter-sm self-start px-gutter-md py-gutter-xs rounded-full border border-[#84cc16]/50 bg-[#65a30d] text-[#091202] font-mono text-mono-sm font-semibold">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">terminal</span>
+            <span data-design-text-token="mono-sm">rust · infosec · wayland</span>
+          </div>
+
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">Building secure systems &amp; minimal interfaces.</h1>
+
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted max-w-prose text-pretty">I&#39;m <span class="text-on-surface font-medium">sukami-17</span>, a student and systems developer exploring Rust, binary exploitation, and custom Wayland compositors like Hyprland and Niri.</p>
+
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <!-- Primary CTA -->
+            <a href="#projects" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-[#65a30d] text-[#091202] font-label text-label-lg border border-[#84cc16]/40 shadow-[0_8px_20px_-6px_rgba(101,163,13,0.45)] transition-colors duration-state-change ease-state-change hover:bg-[#84cc16] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#84cc16]">
+              <span data-design-text-token="label-lg">View Projects</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span>
+            </a>
+
+            <!-- Secondary Ghost CTA -->
+            <a href="https://github.com/sukami-17" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded liquid-glass bg-[#65a30d]/15 border-[#65a30d]/60 text-[#bef264] font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-[#65a30d]/25 hover:border-[#84cc16] hover:text-[#d9f99d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#84cc16]">
+              <span class="material-symbols-outlined text-title-md text-[#84cc16]" aria-hidden="true">code</span>
+              <span data-design-text-token="label-lg">GitHub Profile</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Styled Mock Terminal Window -->
+        <div class="lg:col-span-5 relative">
+          <div class="terminal-starburst" aria-hidden="true"></div>
+          <div data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="relative z-10 rounded-lg border border-[#84cc16]/55 bg-[#eff1f5] text-[#4c4f69] overflow-hidden shadow-[0_0_32px_4px_rgba(101,163,13,0.55),0_0_72px_14px_rgba(101,163,13,0.40),0_20px_40px_-12px_rgba(0,0,0,0.60)]">
+            <!-- Terminal Chrome -->
+            <div class="flex items-center justify-between px-gutter-md py-gutter-sm border-b border-[#ccd0da] bg-[#e6e9ef]">
+              <div class="flex items-center gap-gutter-sm" aria-hidden="true">
+                <span class="w-3 h-3 rounded-full bg-[#d20f39]"></span>
+                <span class="w-3 h-3 rounded-full bg-[#1e66f5]"></span>
+                <span class="w-3 h-3 rounded-full bg-[#40a02b]"></span>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-[#6c6f85]">kitty — sysfetch</span>
+              <span class="material-symbols-outlined text-body-md text-[#6c6f85]" aria-hidden="true">terminal</span>
+            </div>
+
+            <!-- Terminal Body -->
+            <div class="p-gutter-lg font-mono text-mono-md flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="text-[#8839ef]" aria-hidden="true">❯</span>
+                <span data-design-text-token="mono-md" class="text-[#4c4f69]">sysfetch --user sukami-17</span>
+              </div>
+
+              <div class="border-t border-[#ccd0da] pt-gutter-md flex flex-col gap-gutter-sm">
+                <div class="flex items-baseline justify-between gap-gutter-md">
+                  <span data-design-text-token="mono-sm" class="text-mono-sm text-[#1e66f5]">OS</span>
+                  <span data-design-text-token="mono-sm" class="text-mono-sm text-[#4c4f69]">EndeavourOS</span>
+                </div>
+                <div class="flex items-baseline justify-between gap-gutter-md">
+                  <span data-design-text-token="mono-sm" class="text-mono-sm text-[#1e66f5]">Shell</span>
+                  <span data-design-text-token="mono-sm" class="text-mono-sm text-[#4c4f69]">Fish</span>
+                </div>
+                <div class="flex items-baseline justify-between gap-gutter-md">
+                  <span data-design-text-token="mono-sm" class="text-mono-sm text-[#1e66f5]">Term</span>
+                  <span data-design-text-token="mono-sm" class="text-mono-sm text-[#4c4f69]">Kitty</span>
+                </div>
+                <div class="flex items-baseline justify-between gap-gutter-md">
+                  <span data-design-text-token="mono-sm" class="text-mono-sm text-[#1e66f5]">Compositor</span>
+                  <span data-design-text-token="mono-sm" class="text-mono-sm text-[#4c4f69]">Hyprland / Niri</span>
+                </div>
+                <div class="flex items-baseline justify-between gap-gutter-md">
+                  <span data-design-text-token="mono-sm" class="text-mono-sm text-[#1e66f5]">Focus</span>
+                  <span data-design-text-token="mono-sm" class="text-mono-sm text-[#40a02b]">Rust / InfoSec</span>
+                </div>
+              </div>
+
+              <!-- Palette Swatch Bar -->
+              <div class="pt-gutter-sm border-t border-[#ccd0da] flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="text-mono-sm text-[#6c6f85]">theme: catppuccin-latte</span>
+                <div class="flex items-center gap-gutter-xs" aria-hidden="true">
+                  <span class="w-3 h-3 rounded-sm bg-[#4c4f69]"></span>
+                  <span class="w-3 h-3 rounded-sm bg-[#1e66f5]"></span>
+                  <span class="w-3 h-3 rounded-sm bg-[#40a02b]"></span>
+                  <span class="w-3 h-3 rounded-sm bg-[#8839ef]"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Featured Projects (Bento Grid) -->
+      <section id="projects" class="flex flex-col gap-gutter-xl">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md border-b border-outline pb-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Featured Projects</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Selected repositories spanning cryptography, Wayland rice, CLI utilities, and Rust security labs.</p>
+          </div>
+          <a href="https://github.com/sukami-17?tab=repositories" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-primary hover:underline self-start sm:self-auto">
+            <span data-design-text-token="mono-sm">all_repos()</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_outward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-stretch">
+
+          <!-- Project 1: python_simple_encryptor (Wide Bento Card) -->
+          <article data-component-id="card-action-wide" data-component-type="card" data-component-variant="action" class="md:col-span-7 h-full rounded-lg liquid-glass liquid-glass-interactive p-gutter-lg flex flex-col justify-between gap-gutter-lg transition-colors duration-state-change ease-state-change hover:border-primary">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface font-mono">python_simple_encryptor</h3>
+                  <div class="flex flex-wrap items-center gap-gutter-xs pt-gutter-xs">
+                    <span data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded-full border border-[#84cc16]/50 bg-[#65a30d] text-[#091202] font-mono text-mono-sm font-medium">Python</span>
+                    <span data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded-full border border-[#84cc16]/50 bg-[#65a30d] text-[#091202] font-mono text-mono-sm font-medium">Cryptography</span>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">enhanced_encryption</span>
+              </header>
+
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted max-w-prose">
+                Lightweight file and text encryption utility designed for fast, auditable symmetric encryption from the command line.
+              </p>
+
+              <div class="rounded liquid-glass-pill px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface-muted flex items-center gap-gutter-sm">
+                <span class="text-secondary" aria-hidden="true">$</span>
+                <span data-design-text-token="mono-sm">python encryptor.py --encrypt payload.txt</span>
+              </div>
+            </div>
+
+            <footer class="flex items-center justify-between pt-gutter-md border-t border-outline">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted">sukami-17/python_simple_encryptor</span>
+              <a href="https://github.com/sukami-17" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:underline">
+                <span data-design-text-token="label-lg">View on GitHub</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_outward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Project 2: Hyprland & Niri Rice -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="md:col-span-5 h-full rounded-lg liquid-glass liquid-glass-interactive p-gutter-lg flex flex-col justify-between gap-gutter-lg transition-colors duration-state-change ease-state-change hover:border-primary">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Hyprland &amp; Niri Rice</h3>
+                  <div class="flex flex-wrap items-center gap-gutter-xs pt-gutter-xs">
+                    <span data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded-full border border-[#84cc16]/50 bg-[#65a30d] text-[#091202] font-mono text-mono-sm font-medium">Lua</span>
+                    <span data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded-full border border-[#84cc16]/50 bg-[#65a30d] text-[#091202] font-mono text-mono-sm font-medium">Wayland</span>
+                    <span data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded-full border border-[#84cc16]/50 bg-[#65a30d] text-[#091202] font-mono text-mono-sm font-medium">Fish</span>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-headline-md text-secondary" aria-hidden="true">desktop_windows</span>
+              </header>
+
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+                Modular compositor configs, custom keybindings, and keyboard-driven Kitty/Starship terminal setups.
+              </p>
+            </div>
+
+            <footer class="flex items-center justify-between pt-gutter-md border-t border-outline">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted">~/.config/hypr</span>
+              <a href="https://github.com/sukami-17" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:underline">
+                <span data-design-text-token="label-lg">View on GitHub</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_outward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Project 3: git_demo & CLI Tools -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="md:col-span-5 h-full rounded-lg liquid-glass liquid-glass-interactive p-gutter-lg flex flex-col justify-between gap-gutter-lg transition-colors duration-state-change ease-state-change hover:border-primary">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface font-mono">git_demo &amp; CLI Tools</h3>
+                  <div class="flex flex-wrap items-center gap-gutter-xs pt-gutter-xs">
+                    <span data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded-full border border-[#84cc16]/50 bg-[#65a30d] text-[#091202] font-mono text-mono-sm font-medium">Git</span>
+                    <span data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded-full border border-[#84cc16]/50 bg-[#65a30d] text-[#091202] font-mono text-mono-sm font-medium">Shell</span>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-headline-md text-on-surface-muted" aria-hidden="true">commit</span>
+              </header>
+
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+                Collection of workflow automation scripts, branching demos, and lightweight terminal utilities.
+              </p>
+            </div>
+
+            <footer class="flex items-center justify-between pt-gutter-md border-t border-outline">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted">sukami-17/git_demo</span>
+              <a href="https://github.com/sukami-17" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:underline">
+                <span data-design-text-token="label-lg">View on GitHub</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_outward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Project 4: Security & Rust Labs (Wide Bento Card) -->
+          <article data-component-id="card-action-wide" data-component-type="card" data-component-variant="action" class="md:col-span-7 h-full rounded-lg liquid-glass liquid-glass-interactive p-gutter-lg flex flex-col justify-between gap-gutter-lg transition-colors duration-state-change ease-state-change hover:border-primary">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Security &amp; Rust Labs</h3>
+                  <div class="flex flex-wrap items-center gap-gutter-xs pt-gutter-xs">
+                    <span data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded-full border border-[#84cc16]/50 bg-[#65a30d] text-[#091202] font-mono text-mono-sm font-medium">Rust</span>
+                    <span data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded-full border border-[#84cc16]/50 bg-[#65a30d] text-[#091202] font-mono text-mono-sm font-medium">Binary Analysis</span>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-headline-md text-secondary" aria-hidden="true">shield_lock</span>
+              </header>
+
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted max-w-prose">
+                Ongoing projects exploring memory safety, ownership mechanics, ELF binary inspection, and secure code reviews.
+              </p>
+
+              <div class="rounded liquid-glass-pill px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface-muted flex items-center gap-gutter-sm">
+                <span class="text-secondary" aria-hidden="true">$</span>
+                <span data-design-text-token="mono-sm">cargo test --release --all-targets</span>
+              </div>
+            </div>
+
+            <footer class="flex items-center justify-between pt-gutter-md border-t border-outline">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted">active research</span>
+              <a href="https://github.com/sukami-17" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:underline">
+                <span data-design-text-token="label-lg">View on GitHub</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_outward</span>
+              </a>
+            </footer>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- 4. Tech Stack & Environment Section -->
+      <section id="dotfiles" class="flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-xs border-b border-outline pb-gutter-md">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Tech Stack &amp; Environment</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Core languages, security tooling, and the daily driver Linux workspace.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <!-- Column 1: Languages & Security -->
+          <div class="h-full rounded-lg liquid-glass liquid-glass-interactive p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Languages &amp; Security</h3>
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">memory</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+              Systems programming, cryptographic scripting, and binary exploitation fundamentals.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+              <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" data-design-text-token="mono-sm" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full border border-[#84cc16]/50 bg-[#65a30d] text-[#091202] font-mono text-mono-sm font-medium">Rust</span>
+              <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" data-design-text-token="mono-sm" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full border border-[#84cc16]/50 bg-[#65a30d] text-[#091202] font-mono text-mono-sm font-medium">Python</span>
+              <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" data-design-text-token="mono-sm" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full border border-[#84cc16]/50 bg-[#65a30d] text-[#091202] font-mono text-mono-sm font-medium">Git</span>
+              <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" data-design-text-token="mono-sm" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full border border-[#84cc16]/50 bg-[#65a30d] text-[#091202] font-mono text-mono-sm font-medium">Cybersecurity</span>
+            </div>
+          </div>
+
+          <!-- Column 2: Daily Driver Environment -->
+          <div class="h-full rounded-lg liquid-glass liquid-glass-interactive p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Daily Driver Environment</h3>
+              <span class="material-symbols-outlined text-title-lg text-secondary" aria-hidden="true">layers</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+              Arch-based rolling Linux setup with tiling Wayland compositors and keyboard-first tooling.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+              <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" data-design-text-token="mono-sm" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full border border-[#84cc16]/50 bg-[#65a30d] text-[#091202] font-mono text-mono-sm font-medium">EndeavourOS</span>
+              <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" data-design-text-token="mono-sm" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full border border-[#84cc16]/50 bg-[#65a30d] text-[#091202] font-mono text-mono-sm font-medium">Hyprland</span>
+              <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" data-design-text-token="mono-sm" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full border border-[#84cc16]/50 bg-[#65a30d] text-[#091202] font-mono text-mono-sm font-medium">Niri</span>
+              <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" data-design-text-token="mono-sm" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full border border-[#84cc16]/50 bg-[#65a30d] text-[#091202] font-mono text-mono-sm font-medium">Fish Shell</span>
+              <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" data-design-text-token="mono-sm" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full border border-[#84cc16]/50 bg-[#65a30d] text-[#091202] font-mono text-mono-sm font-medium">Kitty</span>
+              <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" data-design-text-token="mono-sm" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full border border-[#84cc16]/50 bg-[#65a30d] text-[#091202] font-mono text-mono-sm font-medium">VS Code</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 5. Footer / Contact -->
+    <footer id="contact" class="border-t border-outline liquid-glass">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Get in touch</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Open to systems programming collaborations, security research, and open-source projects.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <a href="mailto:sukami-17@proton.me" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded liquid-glass-pill border-[#65a30d]/55 bg-[#65a30d]/15 text-[#bef264] font-mono text-mono-sm transition-colors duration-state-change ease-state-change hover:bg-[#65a30d]/25 hover:border-[#84cc16] hover:text-[#d9f99d]">
+            <span class="material-symbols-outlined text-body-md text-[#84cc16]" aria-hidden="true">mail</span>
+            <span data-design-text-token="mono-sm">sukami-17@proton.me</span>
+          </a>
+
+          <a href="https://github.com/sukami-17" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded liquid-glass-pill border-[#65a30d]/55 bg-[#65a30d]/15 text-[#bef264] font-mono text-mono-sm transition-colors duration-state-change ease-state-change hover:bg-[#65a30d]/25 hover:border-[#84cc16] hover:text-[#d9f99d]">
+            <span class="material-symbols-outlined text-body-md text-[#84cc16]" aria-hidden="true">code</span>
+            <span data-design-text-token="mono-sm">github.com/sukami-17</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="border-t border-outline">
+        <div class="max-w-6xl mx-auto px-gutter-md md:px-page-margin py-gutter-md flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted">~ echo &#34;Built with precision&#34;</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted">sukami-17</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>
